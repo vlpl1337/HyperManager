@@ -1,0 +1,8 @@
+name: HyperManager
+version: 1.0.0
+author: DarkPhantom1337
+description: HyperManager plugin
+main: ua.darkphantom1337.hypermanager.Main
+commands:
+  vote:
+    aliases: [v]
