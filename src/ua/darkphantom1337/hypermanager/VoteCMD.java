@@ -20,7 +20,7 @@ public class VoteCMD implements CommandExecutor {
 			if (plugin.current_voting.containsKey(p.getWorld().getName())) {
 				Voting v = plugin.current_voting.get(p.getWorld().getName());
 				if (v == null) {
-					p.sendMessage("§aВ этом мире голосование ещё не запущено либо уже завершено!");
+					p.sendMessage(plugin.cfg.getStr("Vote.NoVoting"));
 					return false;
 				}
 				if (args[0].equals("1")) {
@@ -31,15 +31,14 @@ public class VoteCMD implements CommandExecutor {
 					v.addProtiv(p);
 					return true;
 				}
-				p.sendMessage("§aТакого варианта ответа не существует! Есть только '1' и '2'!");
+				p.sendMessage(plugin.cfg.getStr("Vote.NoVariant"));
 				return false;
 			} else {
-				p.sendMessage("§aВ этом мире голосование ещё не запущено!");
+				p.sendMessage(plugin.cfg.getStr("Vote.NoVoting"));
 				return false;
 			}
 		}
-		sender.sendMessage(
-				"§aТакой команды нету! Используйте /v 1 чтобы оставить свой голос ЗА и /v 2 чтобы оставить свой голос ПРОТИВ.");
+		sender.sendMessage(plugin.cfg.getStr("Vote.WrongCommand"));
 		return false;
 	}
 

@@ -50,6 +50,18 @@ public class Voting {
 		this.votingtime = 0;
 		this.voters = new ArrayList<UUID>();
 		this.voters.add(iniciator.getUniqueId());
+		if (plugin.weather_period.containsKey(iniciator.getWorld().getName())) {
+			iniciator.sendMessage(plugin.cfg.getStr("Vote.PeriodMsg").replaceAll("%seconds%",
+					"" + plugin.weather_period.get(iniciator.getWorld().getName())));
+			plugin.current_voting.remove(iniciator.getWorld().getName());
+			return;
+		}
+		if (plugin.time_period.containsKey(iniciator.getWorld().getName())) {
+			iniciator.sendMessage(plugin.cfg.getStr("Vote.PeriodMsg").replaceAll("%seconds%",
+					"" + plugin.time_period.get(iniciator.getWorld().getName())));
+			plugin.current_voting.remove(iniciator.getWorld().getName());
+			return;
+		}
 		sendVotingMsg();
 		startVoting();
 	}
@@ -114,31 +126,33 @@ public class Voting {
 		if (voters.contains(voter.getUniqueId()) == false) {
 			this.za++;
 			this.voters.add(voter.getUniqueId());
-			voter.sendMessage("§aВаш голос принят! Спасибо :-)");
+			voter.sendMessage(plugin.cfg.getStr("Vote.VoteSucces"));
 		} else
-			voter.sendMessage("§aВы уже проголосовали!");
+			voter.sendMessage(plugin.cfg.getStr("Vote.AlreadyVote"));
 	}
 
 	public void addProtiv(Player voter) {
 		if (voters.contains(voter.getUniqueId()) == false) {
 			this.protiv++;
 			this.voters.add(voter.getUniqueId());
-			voter.sendMessage("§aВаш голос принят! Спасибо :-)");
+			voter.sendMessage(plugin.cfg.getStr("Vote.VoteSucces"));
 		} else
-			voter.sendMessage("§aВы уже проголосовали!");
+			voter.sendMessage(plugin.cfg.getStr("Vote.AlreadyVote"));
 	}
 
 	private void end(Boolean runcmd, BukkitRunnable rh) {
 		if (!iniciator.getWorld().getName().equals(nameworld)) {
 			iniciator.teleport(Bukkit.getWorld(nameworld).getSpawnLocation());
-			iniciator.sendMessage("§aПри завершении голосования Вы должны находиться в мире в котором его начали.");
+			iniciator.sendMessage(plugin.cfg.getStr("WorldChanged"));
 		}
 		if (runcmd) {
-			if (type.equals("WEATHER"))
+			if (type.equals("WEATHER")) {
 				plugin.weather_allow_one_cmd.add(iniciator.getUniqueId());
-			else
+				plugin.weather_period.put(iniciator.getWorld().getName(), plugin.cfg.getInt("Vote.Period"));
+			} else {
 				plugin.time_allow_one_cmd.add(iniciator.getUniqueId());
-			plugin.getLogger().info(cmd);
+				plugin.time_period.put(iniciator.getWorld().getName(), plugin.cfg.getInt("Vote.Period"));
+			}
 			Bukkit.dispatchCommand(iniciator, cmd.replaceAll("/", ""));
 			if (type.equals("WEATHER"))
 				plugin.weather_allow_one_cmd.remove(iniciator.getUniqueId());
@@ -147,10 +161,9 @@ public class Voting {
 		}
 		for (Entity p : iniciator.getWorld().getEntitiesByClass(Player.class)) {
 			p.sendMessage(plugin.cfg.getStr("Vote.EndMsg"));
-				((Player) p).setScoreboard(Bukkit.getScoreboardManager().getNewScoreboard());
+			((Player) p).setScoreboard(Bukkit.getScoreboardManager().getNewScoreboard());
 		}
 		rh.cancel();
-
 		plugin.current_voting.remove(iniciator.getWorld().getName());
 	}
 

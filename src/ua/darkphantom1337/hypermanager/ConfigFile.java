@@ -65,6 +65,16 @@ public class ConfigFile {
 		getCfgFile().set("Vote.Msg",
 				"%nick% начал голосование за смену %type% на %value%, голосование действует %time%, для голосования за - напишите команду /vote 1 , против /vote 2");
 		getCfgFile().set("Vote.EndMsg", "END MESSAGE");
+		getCfgFile().set("Vote.AlreadyVoting", "§aВ этом мире уже идёт голосование, дождитесь его завершения!");
+		getCfgFile().set("Vote.NoVoting", "§aВ этом мире голосование ещё не запущено либо уже завершено!");
+		getCfgFile().set("Vote.NoVariant", "§aТакого варианта ответа не существует! Есть только '1' и '2'!");
+		getCfgFile().set("Vote.WrongCommand", "§aТакой команды нету! Используйте /v 1 чтобы оставить свой голос ЗА и /v 2 чтобы оставить свой голос ПРОТИВ.");
+		getCfgFile().set("Vote.VoteSucces", "§aВаш голос принят! Спасибо :-)");
+		getCfgFile().set("Vote.AlreadyVote", "§aВы уже проголосовали!");
+		getCfgFile().set("Vote.WorldChanged", "§aПри завершении голосования Вы должны находиться в мире в котором его начали.");
+		getCfgFile().set("Vote.PeriodMsg", "§aДо следующего использовоания команды осталось %seconds% секунд!");
+		getCfgFile().set("Vote.Period", 180);
+
 		getCfgFile().set("Vote.Time", 60);
 		getCfgFile().set("Vote.MaxTrue", 10);
 		getCfgFile().set("Vote.MaxFalse", 3);
