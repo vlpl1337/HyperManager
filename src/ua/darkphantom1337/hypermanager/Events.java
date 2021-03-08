@@ -41,7 +41,13 @@ public class Events implements Listener {
 				plugin.current_voting.put(e.getPlayer().getWorld().getName(),
 						new Voting(e.getPlayer(), e.getMessage(), "WEATHER", "погоды", cmd[1], plugin));
 			} else {
-				e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+						&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				} else {
+					e.getPlayer().sendMessage(
+							plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+				}
 				return;
 			}
 		}
@@ -58,9 +64,15 @@ public class Events implements Listener {
 					return;
 				}
 				plugin.current_voting.put(e.getPlayer().getWorld().getName(),
-						new Voting(e.getPlayer(), e.getMessage(), "TIME", "времени", cmd[1], plugin));
+						new Voting(e.getPlayer(), e.getMessage(), "TIME", "времени", cmd[2], plugin));
 			} else {
-				e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+						&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				} else {
+					e.getPlayer().sendMessage(
+							plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+				}
 				return;
 			}
 		}
@@ -80,12 +92,18 @@ public class Events implements Listener {
 				plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(), e.getMessage(),
 						"TIME", "времени", cmd[0].replaceAll("/", ""), plugin));
 			} else {
-				e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+						&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				} else {
+					e.getPlayer().sendMessage(
+							plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+				}
 				return;
 			}
 		}
 		if (cmd.length == 3 && cmd[0].equals("/cmi") && cmd[1].equals("time")) {
-			if (dncmd.contains("/" + cmd[2].toLowerCase())  && !e.getPlayer().hasPermission("hm.vote.bypass")
+			if (dncmd.contains("/" + cmd[2].toLowerCase()) && !e.getPlayer().hasPermission("hm.vote.bypass")
 					&& plugin.time_allow_one_cmd.contains(e.getPlayer().getUniqueId()) == false
 					&& (e.getPlayer().hasPermission("essentials.time.set")
 							|| (e.getPlayer().hasPermission("cmi.command.time")
@@ -97,16 +115,22 @@ public class Events implements Listener {
 								"" + plugin.time_period.get(e.getPlayer().getWorld().getName())));
 						return;
 					}
-					plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(), e.getMessage(),
-							"TIME", "времени", cmd[2].replaceAll("/", ""), plugin));
+					plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(),
+							e.getMessage(), "TIME", "времени", cmd[2].replaceAll("/", ""), plugin));
 				} else {
-					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+					if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+							&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+						e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+					} else {
+						e.getPlayer().sendMessage(
+								plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+					}
 					return;
 				}
 			}
 		}
 		if (cmd.length == 4 && cmd[0].equals("/cmi") && cmd[1].equals("time")) {
-			if (dncmd.contains("/" + cmd[2].toLowerCase())  && !e.getPlayer().hasPermission("hm.vote.bypass")
+			if (dncmd.contains("/" + cmd[2].toLowerCase()) && !e.getPlayer().hasPermission("hm.vote.bypass")
 					&& plugin.time_allow_one_cmd.contains(e.getPlayer().getUniqueId()) == false
 					&& (e.getPlayer().hasPermission("essentials.time.set")
 							|| (e.getPlayer().hasPermission("cmi.command.time")
@@ -118,10 +142,16 @@ public class Events implements Listener {
 								"" + plugin.time_period.get(e.getPlayer().getWorld().getName())));
 						return;
 					}
-					plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(), e.getMessage(),
-							"TIME", "времени", cmd[3].replaceAll("/", ""), plugin));
+					plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(),
+							e.getMessage(), "TIME", "времени", cmd[3].replaceAll("/", ""), plugin));
 				} else {
-					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+					if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+							&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+						e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+					} else {
+						e.getPlayer().sendMessage(
+								plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+					}
 					return;
 				}
 			}
@@ -140,13 +170,18 @@ public class Events implements Listener {
 				plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(), e.getMessage(),
 						"TIME", "времени", cmd[1].replaceAll("/", ""), plugin));
 			} else {
-				e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+						&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				} else {
+					e.getPlayer().sendMessage(
+							plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+				}
 				return;
 			}
 		}
 		if (cmd.length >= 3 && cmd[0].equals("/cmi") && cmd[1].equals("weather")) {
-			if (cmiwea.contains("/" + cmd[2].toLowerCase())
-					&& !e.getPlayer().hasPermission("hm.vote.bypass")
+			if (cmiwea.contains("/" + cmd[2].toLowerCase()) && !e.getPlayer().hasPermission("hm.vote.bypass")
 					&& !plugin.weather_allow_one_cmd.contains(e.getPlayer().getUniqueId())
 					&& (e.getPlayer().hasPermission("cmi.command.weather"))) {
 				e.setCancelled(true);
@@ -159,13 +194,18 @@ public class Events implements Listener {
 					plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(),
 							e.getMessage(), "WEATHER", "погоды", cmd[2].replaceAll("/", ""), plugin));
 				} else {
-					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+					if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+							&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+						e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+					} else {
+						e.getPlayer().sendMessage(
+								plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+					}
 					return;
 				}
 			}
 		}
-		if (cmd.length == 1 &&cmiwea.contains(cmd[0].toLowerCase()) 
-				&& !e.getPlayer().hasPermission("hm.vote.bypass")
+		if (cmd.length == 1 && cmiwea.contains(cmd[0].toLowerCase()) && !e.getPlayer().hasPermission("hm.vote.bypass")
 				&& !plugin.weather_allow_one_cmd.contains(e.getPlayer().getUniqueId())
 				&& (e.getPlayer().hasPermission("cmi.command.weather"))) {
 			e.setCancelled(true);
@@ -175,10 +215,16 @@ public class Events implements Listener {
 							"" + plugin.weather_period.get(e.getPlayer().getWorld().getName())));
 					return;
 				}
-				plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(),
-						e.getMessage(), "WEATHER", "погоды", cmd[0].replaceAll("/", ""), plugin));
+				plugin.current_voting.put(e.getPlayer().getWorld().getName(), new Voting(e.getPlayer(), e.getMessage(),
+						"WEATHER", "погоды", cmd[0].replaceAll("/", ""), plugin));
 			} else {
-				e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				if (plugin.current_voting.get(e.getPlayer().getWorld().getName()) != null
+						&& plugin.current_voting.get(e.getPlayer().getWorld().getName()).isEnd() == false) {
+					e.getPlayer().sendMessage(plugin.cfg.getStr("Vote.AlreadyVoting"));
+				} else {
+					e.getPlayer().sendMessage(
+							plugin.cfg.getStr("§aГолосование завершено! Повторите пожалуйста попытку ещё раз!"));
+				}
 				return;
 			}
 		}

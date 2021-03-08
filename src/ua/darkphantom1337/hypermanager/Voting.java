@@ -25,7 +25,7 @@ public class Voting {
 	private Integer maxfalse;
 	private String cmd;
 	private String value;
-	private Boolean scoreboard;
+	private Boolean scoreboard, end = false;
 	private String type;
 	private String overtype;
 	private Main plugin;
@@ -139,8 +139,13 @@ public class Voting {
 		} else
 			voter.sendMessage(plugin.cfg.getStr("Vote.AlreadyVote"));
 	}
+	
+	public Boolean isEnd() {
+		return this.end;
+	}
 
 	private void end(Boolean runcmd, BukkitRunnable rh) {
+		this.end = true;
 		if (!iniciator.getWorld().getName().equals(nameworld)) {
 			iniciator.teleport(Bukkit.getWorld(nameworld).getSpawnLocation());
 			iniciator.sendMessage(plugin.cfg.getStr("WorldChanged"));
